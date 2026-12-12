@@ -65,6 +65,8 @@
   const header = document.querySelector('.site-header');
   const aboutText = document.querySelector('.about__text');
   const joinEl = document.getElementById('join');
+  const aboutEl = document.getElementById('about');
+  const navLinks = [...document.querySelectorAll('.site-nav__link')];
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const saver = navigator.connection && navigator.connection.saveData;
   const portrait = window.matchMedia('(orientation: portrait)').matches;
@@ -102,12 +104,15 @@
     const y = window.scrollY, vh = window.innerHeight;
     const p = smoother(clamp((y - S) / (E - S)));
     const t = smoother(clamp((p - 0.3) / 0.3));
-    const veil = clamp((y - vh * 0.25) / (vh * 0.6)) * 0.62 * (1 - p);
+    const veil = 0;
     const st = root.style;
     st.setProperty('--p', p.toFixed(4));
     st.setProperty('--t', t.toFixed(4));
     st.setProperty('--veil', veil.toFixed(4));
+    st.setProperty('--d', smoother(clamp((p - 0.12) / 0.62)).toFixed(4));
     header.classList.toggle('is-scrolled', y > 8);
+    const mark = y + vh * 0.4;
+    navLinks.forEach(a => a.classList.toggle('is-active', a.hash === '#join' ? mark >= joinEl.offsetTop : (mark >= aboutEl.offsetTop && mark < joinEl.offsetTop)));
     run(surface, p < 0.985);
     run(deep, p > 0.02);
   };
