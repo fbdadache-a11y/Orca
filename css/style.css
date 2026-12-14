@@ -1,4 +1,4 @@
-/* ORCA — landing page. Quiet editorial page; the scroll is a slow dive from a sunlit wall into deep water. */
+/* ORCA —landing page. Quiet editorial page; the scroll is a slow dive from a sunlit wall into deep water. */
 :root{
   --forest:#203D32; --ivory:#F2EBDD; --paper:#FBF8F0; --sage:#A5AF9A; --gold:#B69A62; --deep:#14261D;
   --p:0;            /* dive progress 0 (surface) … 1 (depths) */
