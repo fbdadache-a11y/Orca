@@ -1,0 +1,41 @@
+/* ORCA — activities page. Two states: "soon" (under preparation: drifting orca shadows) and "ready" (reading and editing scenes). */
+:root{--bar-h:88px}
+body{background:var(--paper)}
+.act-bg{inset:0!important;background-position:center;background-size:cover;display:none}
+.act-bg video{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease}
+.act-bg video.is-playing{opacity:1}
+.act-bg--soon{background-image:url("../assets/soon-landscape-poster.jpg")}
+@media (orientation:portrait){
+  .act-bg--soon{background-image:url("../assets/soon-portrait-poster.jpg")}
+}
+body[data-status="soon"] .act-bg--soon{display:block}
+
+.activity{position:relative;z-index:1;min-height:100vh;min-height:100svh;display:grid}
+.activity__title{font:400 clamp(44px,8vw,96px)/1.05 var(--serif);letter-spacing:-.01em}
+html[lang="ar"] .activity__title{letter-spacing:0}
+
+/* soon */
+.activity__soon{align-self:center;justify-self:center;display:flex;flex-direction:column;align-items:center;text-align:center;gap:var(--space-m);padding:calc(var(--header-h) + var(--space-l)) var(--gutter) var(--space-xl)}
+.activity__status{font:400 clamp(20px,3vw,30px)/1.3 var(--serif);color:var(--ink);display:inline-flex;align-items:center;gap:var(--space-s)}
+.activity__status::before,.activity__status::after{content:"";width:clamp(24px,5vw,56px);height:1px;background:var(--gold)}
+.activity__back{padding-inline:var(--space-l)}
+body[data-status="ready"] .activity__soon{display:none}
+
+/* ready: two sections (reading, editing), each one continuous background video with nothing laid over it but a small label */
+body[data-status="ready"] .site-header{background:var(--paper);box-shadow:0 1px 0 var(--line)}
+body[data-status="ready"] .activity{display:block;min-height:0;padding-top:var(--header-h)}
+body[data-status="soon"] .acts{display:none}
+.act{position:relative;height:calc(100vh - var(--header-h));height:calc(100svh - var(--header-h));min-height:360px;overflow:hidden;background:var(--paper)}
+.act+.act{box-shadow:0 -1px 0 var(--line)}
+.act__bg{position:absolute;inset:0;background-size:cover;background-position:center top}
+.act__bg video{width:100%;height:100%;object-fit:cover;object-position:center top;opacity:0;transition:opacity 1.2s ease}
+.act__bg video.is-playing{opacity:1}
+.act--reading .act__bg{background-image:url("../assets/reading-landscape-poster.jpg")}
+.act--editing .act__bg{background-image:url("../assets/editing-landscape-poster.jpg")}
+@media (orientation:portrait){
+  .act--reading .act__bg{background-image:url("../assets/reading-portrait-poster.jpg")}
+  .act--editing .act__bg{background-image:url("../assets/editing-portrait-poster.jpg")}
+}
+.act__label{position:absolute;inset-block-end:var(--space-m);inset-inline-start:var(--gutter);display:inline-flex;align-items:center;gap:var(--space-xs);margin:0;padding:var(--space-2xs) var(--space-m);border-radius:999px;background:color-mix(in srgb,var(--paper) 86%,transparent);box-shadow:inset 0 0 0 1px var(--line);font:400 clamp(20px,2.4vw,28px)/1.3 var(--serif);color:var(--ink)}
+.act__label::before{content:"";width:22px;height:1px;background:var(--gold)}
+.site-footer{position:relative;z-index:1;background:var(--paper)}
